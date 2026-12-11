@@ -1,0 +1,53 @@
+:root {
+  --paper: #f4f1ea;
+  --panel: #fffdf8;
+  --ink: #16140f;
+  --dim: #6f6a60;
+  --line: #e2ddd1;
+  --accent: #10b981;
+  --serif: Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.app { display: grid; grid-template-columns: 340px 1fr; min-height: 100vh; }
+.panel { background: var(--panel); border-right: 1px solid var(--line); padding: 2rem 1.6rem; display: flex; flex-direction: column; gap: 1.1rem; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: 2rem; margin: 0; letter-spacing: -0.01em; }
+h1 em { color: var(--accent); }
+.note { margin: -0.4rem 0 0; color: var(--dim); font-size: 0.85rem; }
+.step { display: flex; align-items: center; gap: 0.8rem; }
+.n { flex: 0 0 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--paper); font-size: 0.8rem; font-weight: 700; }
+.file { position: relative; flex: 1; display: block; padding: 0.75rem 1rem; border-radius: 10px; background: var(--ink); color: var(--paper); font-weight: 600; text-align: center; cursor: pointer; }
+.file.ghost { background: transparent; color: var(--ink); border: 1px dashed var(--dim); font-weight: 500; }
+.file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.file:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tabs { display: flex; flex: 1; padding: 3px; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); }
+.tabs button { flex: 1; border: 0; background: transparent; padding: 0.5rem; border-radius: 8px; font: 600 0.9rem inherit; cursor: pointer; color: var(--dim); }
+.tabs button[aria-selected="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.field { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; font-weight: 500; margin-bottom: 0.5rem; }
+.field input[type="text"] { flex: 1; padding: 0.55rem 0.7rem; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+.sliders { display: flex; flex-direction: column; gap: 0.7rem; padding: 1rem 0; border-block: 1px solid var(--line); }
+.sliders label { display: grid; grid-template-columns: 1fr auto; font-size: 0.85rem; color: var(--dim); }
+.sliders input[type="range"] { grid-column: 1 / -1; accent-color: var(--accent); }
+.sliders output { font-variant-numeric: tabular-nums; color: var(--ink); }
+.sliders .check { display: flex; gap: 0.5rem; align-items: center; color: var(--ink); }
+.save { display: flex; gap: 0.5rem; flex: 1; }
+select { padding: 0.6rem; border-radius: 10px; border: 1px solid var(--line); font: inherit; background: var(--panel); }
+button.primary { flex: 1; padding: 0.75rem 1rem; border-radius: 10px; border: 0; background: var(--accent); color: #022c1f; font: 700 0.95rem inherit; cursor: pointer; }
+button.primary:disabled { opacity: 0.4; cursor: not-allowed; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+footer { margin-top: auto; font-size: 0.8rem; color: var(--dim); }
+footer a { color: var(--ink); }
+.stage {
+  position: relative; display: grid; place-items: center; padding: 2rem; min-height: 60vh;
+  background-image: linear-gradient(45deg, #e9e5db 25%, transparent 25%), linear-gradient(-45deg, #e9e5db 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e9e5db 75%), linear-gradient(-45deg, transparent 75%, #e9e5db 75%);
+  background-size: 24px 24px; background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+}
+.stage.drag { outline: 3px dashed var(--accent); outline-offset: -14px; }
+canvas { max-width: 100%; max-height: calc(100vh - 4rem); box-shadow: 0 20px 50px -20px rgba(0,0,0,0.35); border-radius: 4px; }
+.empty { text-align: center; color: var(--dim); font-family: var(--serif); font-size: 1.4rem; max-width: 20rem; }
+.error { position: absolute; bottom: 1.5rem; background: #fee2e2; color: #7f1d1d; padding: 0.6rem 1rem; border-radius: 8px; }
+@media (max-width: 820px) {
+  .app { grid-template-columns: 1fr; }
+  .panel { border-right: 0; border-bottom: 1px solid var(--line); }
+  .stage { order: -1; min-height: 45vh; }
+}

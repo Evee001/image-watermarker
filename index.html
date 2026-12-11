@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Watermark Studio — add a logo or text to any photo</title>
+    <meta name="description" content="Add a logo or text watermark to your photos, right in your browser. Nothing is uploaded." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f4f1ea'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia' font-size='34' fill='%23111' opacity='.55'%3E%C2%A9%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="panel" aria-label="Controls">
+        <h1>Watermark <em>Studio</em></h1>
+        <p class="note">Your photos never leave your device. Everything happens in this tab.</p>
+
+        <div class="step">
+          <span class="n">1</span>
+          <label class="file">Choose a photo
+            <input type="file" id="baseInput" accept="image/png,image/jpeg,image/webp,image/bmp" />
+          </label>
+        </div>
+
+        <div class="step">
+          <span class="n">2</span>
+          <div class="tabs" role="tablist" aria-label="Watermark type">
+            <button role="tab" id="tabLogo" aria-selected="true" aria-controls="logoPane">Logo</button>
+            <button role="tab" id="tabText" aria-selected="false" aria-controls="textPane">Text</button>
+          </div>
+        </div>
+        <div id="logoPane" role="tabpanel" aria-labelledby="tabLogo">
+          <label class="file ghost">Choose a logo (PNG works best)
+            <input type="file" id="markInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" />
+          </label>
+        </div>
+        <div id="textPane" role="tabpanel" aria-labelledby="tabText" hidden>
+          <label class="field">Text <input type="text" id="markText" value="© Your Name" maxlength="80" /></label>
+          <label class="field">Colour <input type="color" id="markColor" value="#ffffff" /></label>
+        </div>
+
+        <div class="sliders">
+          <label>Size <output id="sizeOut">20%</output><input type="range" id="size" min="5" max="100" value="20" /></label>
+          <label>Opacity <output id="opacityOut">80%</output><input type="range" id="opacity" min="10" max="100" value="80" /></label>
+          <label>Horizontal <output id="xOut">95%</output><input type="range" id="x" min="0" max="100" value="95" /></label>
+          <label>Vertical <output id="yOut">95%</output><input type="range" id="y" min="0" max="100" value="95" /></label>
+          <label class="check"><input type="checkbox" id="tile" /> Tile across the whole image</label>
+        </div>
+
+        <div class="step">
+          <span class="n">3</span>
+          <div class="save">
+            <select id="format" aria-label="File format">
+              <option value="image/png">PNG</option>
+              <option value="image/jpeg">JPG</option>
+            </select>
+            <button id="save" class="primary" disabled>Download</button>
+          </div>
+        </div>
+
+        <footer>
+          Started life as a Python CustomTkinter app, rebuilt for the browser.
+          <a href="https://github.com/Evee001/image-watermarker" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+        </footer>
+      </aside>
+
+      <main class="stage" id="stage">
+        <canvas id="canvas" hidden aria-label="Watermarked preview"></canvas>
+        <div class="empty" id="empty">
+          <p>Drop a photo here, or use “Choose a photo”.</p>
+        </div>
+        <p class="error" id="error" role="alert" hidden></p>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
