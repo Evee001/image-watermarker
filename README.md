@@ -2,7 +2,7 @@
 
 Add a logo or text watermark to your photos, right in the browser. Your images are never uploaded.
 
-**Live demo:** https://image-watermarker.vercel.app
+**Live demo:** https://image-watermarker-enoch.vercel.app
 
 ## Features
 
